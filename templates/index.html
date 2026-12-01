@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Inteligente — Avaliação de Impacto</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='busca.js') }}" defer></script>
+</head>
+
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <div>
+                <span class="etiqueta-topo">Painel Analítico &bull; Avaliação de Impacto</span>
+                <h1>Gestão Inteligente</h1>
+                <p>Monitoramento de resultados antes e depois do treinamento empresarial</p>
+            </div>
+
+            <div class="status-conexao">
+                <span class="ponto-ativo"></span>
+                PostgreSQL conectado
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- METODOLOGIA -->
+        <section class="bloco-metodologia">
+            <div class="metodologia-header">
+                <h2>Instrumentos e Indicadores de Avaliação</h2>
+                <span class="badge badge-ramo">Verificação dos objetivos propostos</span>
+            </div>
+
+            <p class="metodologia-descricao">
+                Os indicadores abaixo são utilizados para mensurar o impacto prático
+                do treinamento na gestão das empresas participantes:
+            </p>
+
+            <div class="grid-instrumentos">
+
+                <div class="item-instrumento">
+                    <strong>1. Adesão e Participação</strong>
+                    <span>Número de empresários participantes cadastrados e acompanhados no programa.</span>
+                </div>
+
+                <div class="item-instrumento">
+                    <strong>2. Satisfação dos Participantes</strong>
+                    <span>Avaliada por meio de questionários estruturados de feedback (escala de 1 a 5).</span>
+                </div>
+
+                <div class="item-instrumento">
+                    <strong>3. Desempenho Antes e Depois</strong>
+                    <span>Comparativo de vendas, eficiência operacional e gerenciamento de estoque.</span>
+                </div>
+
+                <div class="item-instrumento">
+                    <strong>4. Tomada de Decisão</strong>
+                    <span>Acompanhamento da melhoria na tomada de decisões empresariais.</span>
+                </div>
+
+                <div class="item-instrumento">
+                    <strong>5. Rede de Apoio</strong>
+                    <span>Monitoramento da participação dos empresários na rede de compartilhamento de experiências.</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INDICADORES GERAIS -->
+        <div class="titulo-secao">
+            <h2>Indicadores Gerais de Impacto</h2>
+            <span>Consolidado dos instrumentos aplicados</span>
+        </div>
+
+        <section class="indicadores">
+
+            <article class="card azul">
+                <div class="card-topo">
+                    <h3>Empresários participantes</h3>
+                </div>
+
+                <p class="valor">{{ total_participantes }} / 5</p>
+
+                <span class="legenda">
+                    {{ total_empresas }} empresas cadastradas
+                </span>
+            </article>
+
+            <article class="card roxo">
+                <div class="card-topo">
+                    <h3>Satisfação média (Feedback)</h3>
+                </div>
+
+                <p class="valor">
+                    {{ "%.1f"|format(media_satisfacao)|replace(".", ",") }} / 5,0
+                </p>
+
+                <span class="legenda">
+                    Baseado em {{ total_feedbacks }} questionário(s) respondido(s)
+                </span>
+            </article>
+
+            <article class="card esmeralda">
+                <div class="card-topo">
+                    <h3>Variação média de vendas</h3>
+                </div>
+
+                <p class="valor">
+                    {% if variacao_vendas > 0 %}+{% endif %}{{ "%.1f"|format(variacao_vendas)|replace(".", ",") }}%
+                </p>
+
+                <span class="legenda">
+                    Comparativo Antes vs. Depois do treinamento
+                </span>
+            </article>
+
+            <article class="card ambar">
+                <div class="card-topo">
+                    <h3>Média mensal de custos</h3>
+                </div>
+
+                <p class="valor">
+                    R$ {{ "%.2f"|format(media_insumos + media_funcionarios)|replace(".", ",") }}
+                </p>
+
+                <span class="legenda">
+                    Insumos (R$ {{ "%.0f"|format(media_insumos) }})
+                    + Equipe (R$ {{ "%.0f"|format(media_funcionarios) }})
+                </span>
+            </article>
+
+        </section>
+
+        <!-- NOVOS INDICADORES -->
+        <div class="titulo-secao">
+            <h2>Acompanhamento das Metas do Projeto</h2>
+            <span>Participação e resultados do treinamento</span>
+        </div>
+
+        <section class="indicadores">
+
+            <article class="card azul">
+                <div class="card-topo">
+                    <h3>Melhoria na tomada de decisão</h3>
+                </div>
+
+                <p class="valor">
+                    {{ "%.1f"|format(percentual_melhoria_decisao)|replace(".", ",") }}%
+                </p>
+
+                <span class="legenda">
+                    Meta do projeto: 75%
+                </span>
+            </article>
+
+            <article class="card roxo">
+                <div class="card-topo">
+                    <h3>Empresários avaliados</h3>
+                </div>
+
+                <p class="valor">
+                    {{ total_avaliados_decisao }}
+                </p>
+
+                <span class="legenda">
+                    Com avaliação da tomada de decisão
+                </span>
+            </article>
+
+            <article class="card esmeralda">
+                <div class="card-topo">
+                    <h3>Empresários que melhoraram</h3>
+                </div>
+
+                <p class="valor">
+                    {{ total_melhoraram_decisao }}
+                </p>
+
+                <span class="legenda">
+                    Melhoria identificada no acompanhamento
+                </span>
+            </article>
+
+            <article class="card ambar">
+                <div class="card-topo">
+                    <h3>Rede de apoio</h3>
+                </div>
+
+                <p class="valor">
+                    {{ total_rede_apoio }}
+                </p>
+
+                <span class="legenda">
+                    Empresários participantes da rede
+                </span>
+            </article>
+
+        </section>
+
+<!-- GERENCIAMENTO DOS PARTICIPANTES -->
+<section class="detalhes">
+
+    <div class="titulo-secao">
+        <h2>Gerenciamento dos Participantes</h2>
+        <span>{{ empresas|length }} empresa(s) cadastrada(s)</span>
+    </div>
+
+    <p class="metodologia-descricao">
+        Atualize a participação dos empresários e acompanhe os resultados
+        do treinamento.
+    </p>
+
+    <div class="lista-participantes">
+
+        {% for empresa in empresas %}
+
+            <article class="item-participante">
+
+                <div class="dados-participante">
+                    <h3>{{ empresa[1] }}</h3>
+                    <span>{{ empresa[2] }}</span>
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('atualizar_empresa', empresa_id=empresa[0]) }}"
+                    class="form-participante"
+                >
+
+                    <label class="opcao-participante">
+                        <input
+                            type="checkbox"
+                            name="participou_treinamento"
+                            {% if empresa[3] %}checked{% endif %}
+                        >
+                        Participou do treinamento
+                    </label>
+
+                    <div class="campo-decisao">
+                        <label for="decisao-{{ empresa[0] }}">
+                            Melhorou a tomada de decisão?
+                        </label>
+
+                        <select
+                            id="decisao-{{ empresa[0] }}"
+                            name="melhorou_decisao"
+                        >
+                            <option value=""
+                                {% if empresa[4] is none %}selected{% endif %}>
+                                Ainda não avaliado
+                            </option>
+
+                            <option value="true"
+                                {% if empresa[4] is sameas true %}selected{% endif %}>
+                                Sim
+                            </option>
+
+                            <option value="false"
+                                {% if empresa[4] is sameas false %}selected{% endif %}>
+                                Não
+                            </option>
+                        </select>
+                    </div>
+
+                    <label class="opcao-participante">
+                        <input
+                            type="checkbox"
+                            name="participa_rede_apoio"
+                            {% if empresa[5] %}checked{% endif %}
+                        >
+                        Participa da rede de apoio
+                    </label>
+
+                    <button type="submit" class="btn-buscar">
+                        Salvar alterações
+                    </button>
+
+                </form>
+
+            </article>
+
+        {% else %}
+
+            <div class="vazio">
+                <p>Nenhuma empresa cadastrada.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+        <!-- COMPARATIVO -->
+        <section class="painel-comparativo">
+
+            <div class="comparativo-cabecalho">
+                <div>
+                    <h3>Comparação de Desempenho: Antes vs. Depois do Treinamento</h3>
+                    <p>Média de vendas mensais e custos operacionais por etapa de avaliação</p>
+                </div>
+            </div>
+
+            <div class="grid-antes-depois">
+
+                <div class="box-etapa etapa-antes">
+                    <span class="etiqueta-etapa">
+                        Antes do treinamento ({{ comparativo.antes.qtd }} reg.)
+                    </span>
+
+                    <div class="metricas-etapa">
+                        <div>
+                            <small>Vendas médias</small>
+                            <strong>
+                                R$ {{ "%.2f"|format(comparativo.antes.vendas)|replace(".", ",") }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Custos médios</small>
+                            <strong>
+                                R$ {{ "%.2f"|format(comparativo.antes.custos)|replace(".", ",") }}
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="box-etapa etapa-depois">
+                    <span class="etiqueta-etapa">
+                        Depois do treinamento ({{ comparativo.depois.qtd }} reg.)
+                    </span>
+
+                    <div class="metricas-etapa">
+                        <div>
+                            <small>Vendas médias</small>
+                            <strong>
+                                R$ {{ "%.2f"|format(comparativo.depois.vendas)|replace(".", ",") }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Custos médios</small>
+                            <strong>
+                                R$ {{ "%.2f"|format(comparativo.depois.custos)|replace(".", ",") }}
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TABELA E BUSCA -->
+        <section class="detalhes">
+
+            <div class="titulo-secao">
+                <h2>Registros por Empresa e Etapa</h2>
+                <span>{{ respostas|length }} registro(s) encontrado(s)</span>
+            </div>
+
+            <form method="GET" action="{{ url_for('inicio') }}" class="barra-busca">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ busca or '' }}"
+                    placeholder="Buscar por empresa, ramo, antes/depois, estoque ou eficiência..."
+                    aria-label="Buscar registros"
+                >
+
+                <button type="submit" class="btn-buscar">Buscar</button>
+
+                {% if busca %}
+                    <a href="{{ url_for('inicio') }}" class="btn-limpar">Limpar</a>
+                {% endif %}
+
+            </form>
+
+            {% if respostas %}
+
+                <div class="tabela-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Empresa</th>
+                                <th>Etapa</th>
+                                <th>Vendas (Mês)</th>
+                                <th>Custos (Insumos + Equipe)</th>
+                                <th>Eficiência Operacional</th>
+                                <th>Gestão de Estoque</th>
+                                <th>Satisfação</th>
+                                <th>Mês Ref.</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for r in respostas %}
+
+                                <tr>
+
+                                    <td class="empresa-nome">
+                                        {{ r[0] }}
+                                        <div class="subtexto-ramo">{{ r[1] }}</div>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge {% if 'Depois' in (r[2] or '') %}badge-depois{% else %}badge-antes{% endif %}">
+                                            {{ r[2] }}
+                                        </span>
+                                    </td>
+
+                                    <td class="moeda">
+                                        R$ {{ "%.2f"|format(r[3] or 0)|replace(".", ",") }}
+                                    </td>
+
+                                    <td class="moeda">
+                                        R$ {{ "%.2f"|format((r[4] or 0) + (r[5] or 0))|replace(".", ",") }}
+                                    </td>
+
+                                    <td>{{ r[6] or "Não informado" }}</td>
+
+                                    <td>{{ r[7] or "Não informado" }}</td>
+
+                                    <td>
+                                        {% if r[8] %}
+                                            <span class="badge badge-satisfacao">
+                                                {{ r[8] }}/5
+                                            </span>
+                                        {% else %}
+                                            <span class="texto-suave">—</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="data-ref">{{ r[10] }}</td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="vazio">
+                    <p>
+                        Nenhum registro encontrado para
+                        "<strong>{{ busca }}</strong>".
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
